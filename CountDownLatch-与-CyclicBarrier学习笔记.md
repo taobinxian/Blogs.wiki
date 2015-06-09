@@ -21,7 +21,7 @@ CountdownLatch实现:
      latch.await();
      //合并数据
 
-//MyRunnable部分实现：
+  MyRunnable部分实现：
 
      class MyRunnable implements Runnable{
          public void run(){
