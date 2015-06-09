@@ -19,4 +19,6 @@ CountdownLatch实现:
          threadPool.execute(MyRunnable(latch,datas,start,end));
      }
      latch.await();
-     
+     //合并数据
+
+CyclicBarrier实现：
