@@ -1,3 +1,22 @@
 CountDownLatch：所有线程到达预期状态后触发一个事件，以此时间通知等待线程执行后续操作。（等待线程只可以感知该事件，对触发该时间的线程是无感知的）
 
-CyclicBarrier：所有线程在同一个屏障前等待，都到齐后一起出发执行后续的操作(统一操作，非线程各自独有的操作)
+CyclicBarrier：所有线程在同一个屏障前等待，都到齐后一起出发执行后续的操作
+
+以数组排序为例：
+
+CountdownLatch实现:
+
+''' int count =10;
+final CountDownLatch latch = new CountDownLatch(count);
+int[] datas = new int[10240];
+int step = datas.length/count;
+for(int i=0;i<count;i++){
+    int start = i*step;
+    int end =(i+1)*step;
+    if(i==count-1) {
+        end = datas.length;
+    }
+    threadPool.execute(MyRunnable(latch,datas,start,end));
+}
+latch.await();
+'''
