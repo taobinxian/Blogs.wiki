@@ -20,5 +20,12 @@ CountdownLatch实现:
      }
      latch.await();
      //合并数据
+     
+     class MyRunnable implements Runnable{
+         public void run(){
+             //数据排序
+             latch.countDown(); 
+         }
+     }
 
 CyclicBarrier实现：
