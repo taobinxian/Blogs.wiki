@@ -58,3 +58,8 @@ CyclicBarrier实现：
               catch(BrokenBarrierException e){}
          }
      }
+
+#二者差别
+CountDownLatch是在多个线程都进行了countDown以后才会触发某个事件，唤醒await在latch上的线程，而执行countDown的线程在执行完countDown之后会继续自己线程的工作
+
+CyclicBarrier是等所有线程都到了await方法时一起返回（所有线程都会阻塞在await方法上），然后去执行各自后续操作
