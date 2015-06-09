@@ -7,16 +7,16 @@ CyclicBarrier：所有线程在同一个屏障前等待，都到齐后一起出�
 CountdownLatch实现:
 
      int count =10;
-final CountDownLatch latch = new CountDownLatch(count);
-int[] datas = new int[10240];
-int step = datas.length/count;
-for(int i=0;i<count;i++){
-    int start = i*step;
-    int end =(i+1)*step;
-    if(i==count-1) {
-        end = datas.length;
-    }
-    threadPool.execute(MyRunnable(latch,datas,start,end));
-}
-latch.await();
+     final CountDownLatch latch = new CountDownLatch(count);
+     int[] datas = new int[10240];
+     int step = datas.length/count;
+     for(int i=0;i<count;i++){
+         int start = i*step;
+         int end =(i+1)*step;
+         if(i==count-1) {
+            end = datas.length;
+         }
+         threadPool.execute(MyRunnable(latch,datas,start,end));
+     }
+     latch.await();
      
