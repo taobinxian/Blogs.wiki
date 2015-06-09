@@ -5,7 +5,7 @@ CyclicBarrier：所有线程在同一个屏障前等待，都到齐后一起出�
 以数组排序为例：
 
 CountdownLatch实现:
-
+     
      int count =10;
      final CountDownLatch latch = new CountDownLatch(count);
      int[] datas = new int[10240];
@@ -31,6 +31,7 @@ CountdownLatch实现:
      }
 
 CyclicBarrier实现：
+     
      int count =10;
      final CyclicBarrier barrier= new CyclicBarrier(count+1);
      int[] datas = new int[10240];
