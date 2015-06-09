@@ -31,3 +31,29 @@ CountdownLatch实现:
      }
 
 CyclicBarrier实现：
+     int count =10;
+     final CyclicBarrier barrier= new CyclicBarrier(count+1);
+     int[] datas = new int[10240];
+     int step = datas.length/count;
+     for(int i=0;i<count;i++){
+         int start = i*step;
+         int end =(i+1)*step;
+         if(i==count-1) {
+            end = datas.length;
+         }
+         threadPool.execute(MyRunnable2(latch,datas,start,end));
+     }
+     barrier.await();
+     //合并数据
+
+  MyRunnable2 run方法部分实现：
+
+     class MyRunnable2 implements Runnable{
+         public void run(){
+             //数据排序
+          try{
+              barrier.await(); 
+             }catch(InterrupptedException e){}
+              catch(BrokenBarrierException e){}
+         }
+     }
